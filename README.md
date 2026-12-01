@@ -10,7 +10,7 @@ Com o Flutter 3.41.2 ou compatível instalado e no PATH, abra um terminal na rai
 
 ```sh
 flutter pub get
-flutter run -d  --dart-define=BICOLOCAL_DEMO=true
+flutter run -d navegador --dart-define=BICOLOCAL_DEMO=true
 ```
 
 Para usar o Chrome, troque `navegador` por `edge` ou `chrome`. A demonstração usa dados fictícios em memória. O mapa requer internet. [Instalação do Flutter](https://docs.flutter.dev/install)
