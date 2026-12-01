@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function autenticado() {
+      return request.auth != null;
+    }
+
+    function texto(valor, min, max) {
+      return valor is string && valor.size() >= min && valor.size() <= max;
+    }
+
+    match /bicos/{id} {
+      allow read: if autenticado();
+      allow create: if autenticado() && bicoValido(request.resource.data);
+
+      function bicoValido(b) {
+        let campos = ['autorId', 'titulo', 'descricao', 'categoria', 'cidade',
+          'bairro', 'valor', 'data', 'horarioInicio', 'horarioFim',
+          'quantidadeVagas', 'criadoEm', 'dataCriacao', 'localizacao'];
+        return b.keys().hasAll(campos) && b.keys().hasOnly(campos)
+          && b.autorId == request.auth.uid
+          && texto(b.titulo, 1, 120) && texto(b.descricao, 10, 3000)
+          && b.categoria in ['Mudanças', 'Limpeza', 'Jardinagem', 'Eventos',
+            'Construção', 'Serviços gerais']
+          && texto(b.cidade, 1, 120) && texto(b.bairro, 1, 120)
+          && b.valor is number && b.valor > 0 && b.valor <= 1000000
+          && b.quantidadeVagas is int && b.quantidadeVagas >= 1
+          && b.quantidadeVagas <= 10000
+          && isoLocal(b.data) && isoLocal(b.criadoEm)
+          && b.data >= b.criadoEm[0:10]
+          && horario(b.horarioInicio) && horario(b.horarioFim)
+          && b.horarioFim > b.horarioInicio
+          && b.dataCriacao == request.time
+          && b.localizacao is latlng;
+      }
+
+      function isoLocal(valor) {
+        return valor is string
+          && valor.matches('[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9][.][0-9]{3}([0-9]{3})?');
+      }
+
+      function horario(valor) {
+        return valor is string && valor.matches('([01][0-9]|2[0-3]):[0-5][0-9]');
+      }
+    }
+
+    match /usuarios/{uid}/interesses/{id} {
+      allow read: if autenticado() && request.auth.uid == uid;
+      allow create, update: if autenticado() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['bicoId'])
+        && request.resource.data.bicoId == id
+        && exists(/databases/$(database)/documents/bicos/$(id));
+    }
+  }
+}

@@ -1,45 +1,36 @@
 # BicoLocal
 
-## Integrante
+**Samuel Wiggers Martins**
 
-- ``Samuel Wiggers Martins``
+Aplicativo Flutter acadêmico para encontrar e publicar oportunidades de trabalho no Alto Vale do Itajaí. Inclui busca por localidade e categoria, mapa do serviço, login e registro de interesses.
 
-Aplicativo Flutter acadêmico para aproximar pessoas que oferecem trabalho pontual de moradores e pequenos negócios que precisam de ajuda local. O projeto é desenvolvido na disciplina **Desenvolvimento em Plataformas Móveis**, com relação aos programas de extensão Desenvolvimento Regional e Desenvolvimento e Cidadania.
+## Rodar a demonstração
 
-As oportunidades e o perfil apresentados nesta versão são fictícios e usados apenas para demonstração.
+Com o Flutter 3.41.2 ou compatível instalado e no PATH, abra um terminal na raiz do projeto.
 
-## Objetivos
-
-Explorar uma forma simples de reunir oportunidades locais e implementar um protótipo móvel navegável, com documentação, requisitos e testes proporcionais à primeira entrega acadêmica.
-
-## Funcionalidades nesta versão
-
-- Lista de oportunidades com busca textual e filtro por categoria.
-- Detalhes com localidade, remuneração, data, horário, descrição e vagas.
-- Demonstração de interesse sem duplicação durante a sessão.
-- Cadastro validado e inclusão imediata em memória.
-- Perfil demonstrativo com interesses registrados.
-
-Os dados por enquanto não são persistidos depois que o aplicativo é fechado.
-
-## Tecnologias
-
-- Flutter 3.41.2 / Dart 3.11.0 (ambiente usado nesta etapa).
-- Material 3, `setState` e navegação nativa do Flutter.
-- Android como plataforma principal; scaffold também inclui Web para eventual validação visual.
-- Testes com `flutter_test`.
-
-## Instalação e execução
-
-Com Flutter e Android SDK configurados:
-
-```bash
+```sh
 flutter pub get
-flutter run
+flutter run -d  --dart-define=BICOLOCAL_DEMO=true
 ```
 
-Para listar dispositivos: `flutter devices`. Para execução Web, se habilitada no SDK: `flutter run -d chrome`.
+Para usar o Chrome, troque `navegador` por `edge` ou `chrome`. A demonstração usa dados fictícios em memória. O mapa requer internet. [Instalação do Flutter](https://docs.flutter.dev/install)
 
-## Documentação e evidências
+## Rodar com Firebase
 
-A documentação, o relatório de andamento e as capturas de tela estão reunidos em [`docs/documentacao-projeto.md`](docs/documentacao-projeto.md). Há capturas do aplicativo no Android Emulator e no navegador com Flutter Web.
+Esta opção habilita login e grava os anúncios e interesses no Cloud Firestore.
+
+1. No [Console do Firebase](https://console.firebase.google.com/), ative **Authentication → E-mail/senha**. Para teste Web, confira se `localhost` está em **Domínios autorizados**.
+2. Crie o banco Firestore **(default)** em modo de produção e publique [firestore.rules](firestore.rules) na aba **Regras**.
+3. Registre o app Web e use os valores de `firebaseConfig` do console para preencher `FIREBASE_WEB` em uma cópia de [firebase.config.example.json](firebase.config.example.json) chamada `firebase.config.json`. Se o arquivo local já estiver configurado, use-o.
+
+```sh
+flutter run -d edge --dart-define-from-file=firebase.config.json
+```
+
+Para Android, registre no mesmo projeto o pacote `br.edu.unidavi.bicolocal`. Preencha `FIREBASE_ANDROID` com os valores do `google-services.json` e troque `edge` pelo ID exibido em `flutter devices`. O modelo lista os campos necessários.
+
+## Verificação
+
+Execute `flutter analyze` e `flutter test`. Com o Firebase configurado, crie uma conta, publique um bico e entre com outra conta para conferir o marcador e salvar o interesse no perfil.
+
+[Documentação acadêmica e capturas de tela](docs/documentacao-projeto.md)

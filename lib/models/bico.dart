@@ -12,9 +12,13 @@ class Bico {
     required this.horarioFim,
     required this.quantidadeVagas,
     required this.dataCriacao,
+    this.latitude,
+    this.longitude,
   }) {
     if (titulo.trim().isEmpty) throw ArgumentError('Informe o título.');
-    if (valor <= 0) throw ArgumentError('O valor deve ser positivo.');
+    if (!valor.isFinite || valor <= 0) {
+      throw ArgumentError('O valor deve ser positivo.');
+    }
     if (quantidadeVagas < 1) throw ArgumentError('Informe ao menos uma vaga.');
     if (data.isBefore(
       DateTime(dataCriacao.year, dataCriacao.month, dataCriacao.day),
@@ -28,6 +32,7 @@ class Bico {
 
   final String id, titulo, descricao, categoria, cidade, bairro;
   final double valor;
+  final double? latitude, longitude;
   final DateTime data, dataCriacao;
   final String horarioInicio, horarioFim;
   final int quantidadeVagas;

@@ -1,9 +1,11 @@
 import '../models/bico.dart';
 
 class BicoService {
-  BicoService(Iterable<Bico> iniciais) : _bicos = List.of(iniciais);
+  BicoService(Iterable<Bico> iniciais, {Iterable<String> interesses = const []})
+    : _bicos = List.of(iniciais),
+      _interesses = Set.of(interesses);
   final List<Bico> _bicos;
-  final Set<String> _interesses = {};
+  final Set<String> _interesses;
   List<Bico> get todos => List.unmodifiable(_bicos);
   Set<String> get interesses => Set.unmodifiable(_interesses);
 

@@ -39,15 +39,11 @@ class BicoCard extends StatelessWidget {
                     ),
                   ),
                   const Spacer(),
-                  const Icon(
-                    Icons.verified_outlined,
-                    size: 17,
-                    color: Color(0xff28876f),
-                  ),
-                  const SizedBox(width: 4),
-                  const Text(
-                    'Oportunidade',
-                    style: TextStyle(fontSize: 11, color: Colors.black54),
+                  Text(
+                    bico.quantidadeVagas == 1
+                        ? '1 vaga'
+                        : '${bico.quantidadeVagas} vagas',
+                    style: TextStyle(color: cs.onSurfaceVariant, fontSize: 12),
                   ),
                 ],
               ),
@@ -64,14 +60,14 @@ class BicoCard extends StatelessWidget {
                   const Icon(
                     Icons.location_on_outlined,
                     size: 17,
-                    color: Colors.black54,
+                    color: Color(0xffb8bed9),
                   ),
                   const SizedBox(width: 4),
                   Expanded(
                     child: Text(
                       '${bico.bairro}, ${bico.cidade}',
                       style: const TextStyle(
-                        color: Colors.black54,
+                        color: Color(0xffb8bed9),
                         fontSize: 13,
                       ),
                     ),
@@ -92,23 +88,29 @@ class BicoCard extends StatelessWidget {
                   const Icon(
                     Icons.calendar_month_outlined,
                     size: 16,
-                    color: Colors.black54,
+                    color: Color(0xffb8bed9),
                   ),
                   const SizedBox(width: 5),
                   Text(
                     '${bico.data.day.toString().padLeft(2, '0')}/${bico.data.month.toString().padLeft(2, '0')}/${bico.data.year}',
-                    style: const TextStyle(color: Colors.black54, fontSize: 12),
+                    style: const TextStyle(
+                      color: Color(0xffb8bed9),
+                      fontSize: 12,
+                    ),
                   ),
                   const SizedBox(width: 12),
                   const Icon(
                     Icons.schedule_outlined,
                     size: 16,
-                    color: Colors.black54,
+                    color: Color(0xffb8bed9),
                   ),
                   const SizedBox(width: 5),
                   Text(
                     '${bico.horarioInicio} – ${bico.horarioFim}',
-                    style: const TextStyle(color: Colors.black54, fontSize: 12),
+                    style: const TextStyle(
+                      color: Color(0xffb8bed9),
+                      fontSize: 12,
+                    ),
                   ),
                   const Spacer(),
                   const Icon(Icons.arrow_forward_ios, size: 14),

@@ -5,6 +5,8 @@ final _hoje = DateTime(2026, 11, 3);
 final List<Bico> bicosIniciais = [
   Bico(
     id: '1',
+    latitude: -27.211,
+    longitude: -49.640,
     titulo: 'Apoio em mudança residencial',
     descricao:
         'Ajudar a carregar caixas e organizar móveis durante uma mudança. É importante ter disposição e cuidado com os objetos.',
@@ -20,6 +22,8 @@ final List<Bico> bicosIniciais = [
   ),
   Bico(
     id: '2',
+    latitude: -27.416,
+    longitude: -49.601,
     titulo: 'Limpeza de casa após reforma',
     descricao:
         'Limpeza geral de uma residência após pequenos reparos. Materiais fornecidos pelo contratante.',
@@ -35,6 +39,8 @@ final List<Bico> bicosIniciais = [
   ),
   Bico(
     id: '3',
+    latitude: -27.058,
+    longitude: -49.517,
     titulo: 'Jardinagem e poda leve',
     descricao:
         'Manutenção de jardim, retirada de folhas e poda de arbustos baixos.',
@@ -50,6 +56,8 @@ final List<Bico> bicosIniciais = [
   ),
   Bico(
     id: '4',
+    latitude: -27.207,
+    longitude: -49.632,
     titulo: 'Auxiliar de montagem em evento',
     descricao:
         'Apoio na montagem de mesas e recepção de convidados em evento comunitário.',
@@ -65,6 +73,8 @@ final List<Bico> bicosIniciais = [
   ),
   Bico(
     id: '5',
+    latitude: -27.218,
+    longitude: -49.731,
     titulo: 'Ajudante para pequenos reparos',
     descricao:
         'Apoiar profissional em serviços simples de manutenção e organização de ferramentas.',
@@ -80,6 +90,8 @@ final List<Bico> bicosIniciais = [
   ),
   Bico(
     id: '6',
+    latitude: -27.053,
+    longitude: -49.623,
     titulo: 'Organização de estoque',
     descricao:
         'Separar produtos, etiquetar caixas e organizar prateleiras de pequeno comércio.',
@@ -95,6 +107,8 @@ final List<Bico> bicosIniciais = [
   ),
   Bico(
     id: '7',
+    latitude: -27.116,
+    longitude: -49.997,
     titulo: 'Apoio em mudança de escritório',
     descricao:
         'Auxiliar no transporte de caixas e equipamentos leves em escritório.',

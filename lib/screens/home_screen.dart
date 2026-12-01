@@ -4,8 +4,14 @@ import '../services/bico_service.dart';
 import '../widgets/bico_card.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.service, required this.onSelect});
+  const HomeScreen({
+    super.key,
+    required this.service,
+    required this.onSelect,
+    this.demo = false,
+  });
   final BicoService service;
+  final bool demo;
   final ValueChanged<Bico> onSelect;
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -47,10 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           color: Theme.of(context).colorScheme.primary,
                           borderRadius: BorderRadius.circular(14),
                         ),
-                        child: const Icon(
-                          Icons.handyman_outlined,
-                          color: Colors.white,
-                        ),
+                        child: const Icon(Icons.bolt, color: Color(0xff220e46)),
                       ),
                       const SizedBox(width: 10),
                       Column(
@@ -65,35 +68,48 @@ class _HomeScreenState extends State<HomeScreen> {
                             'Oportunidades por perto',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Colors.black54,
+                              color: Color(0xffb8bed9),
                             ),
                           ),
                         ],
                       ),
                       const Spacer(),
-                      IconButton(
-                        onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                              'Você está vendo oportunidades fictícias para demonstração.',
-                            ),
-                          ),
-                        ),
-                        icon: const Icon(Icons.info_outline),
-                      ),
+                      if (widget.demo) const Text('Demonstração'),
                     ],
                   ),
                   const SizedBox(height: 22),
-                  Text(
-                    'Olá, tudo bem?',
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w800,
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [
+                          Color(0xff382667),
+                          Color(0xff202a4c),
+                          Color(0xff103b3d),
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(28),
+                      border: Border.all(color: const Color(0xff514374)),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'Encontre um bico e faça acontecer na sua região.',
-                    style: TextStyle(color: Colors.black54),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Trabalho perto\nde você.',
+                          style: Theme.of(context).textTheme.displaySmall
+                              ?.copyWith(
+                                fontWeight: FontWeight.w900,
+                                height: 1,
+                                letterSpacing: -1.2,
+                              ),
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'Encontre serviços por cidade, bairro ou categoria.',
+                        ),
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 18),
                   TextField(
@@ -101,7 +117,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     decoration: InputDecoration(
                       hintText: 'O que você está procurando?',
                       prefixIcon: const Icon(Icons.search),
-                      fillColor: Colors.white,
+                      fillColor: Theme.of(context).colorScheme.surfaceContainer,
                       filled: true,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
@@ -122,7 +138,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Text(
                         '${lista.length} encontradas',
                         style: const TextStyle(
-                          color: Colors.black54,
+                          color: Color(0xffb8bed9),
                           fontSize: 12,
                         ),
                       ),
@@ -166,10 +182,16 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: Colors.grey.shade400,
                     ),
                     const SizedBox(height: 10),
-                    const Text('Nenhuma oportunidade encontrada'),
-                    const Text(
-                      'Tente outra busca ou categoria.',
-                      style: TextStyle(color: Colors.black54),
+                    Text(
+                      widget.service.todos.isEmpty
+                          ? 'Nenhum bico publicado'
+                          : 'Nenhuma oportunidade encontrada',
+                    ),
+                    Text(
+                      widget.service.todos.isEmpty
+                          ? 'Use Publicar para cadastrar o primeiro.'
+                          : 'Tente outra busca ou categoria.',
+                      style: TextStyle(color: Color(0xffb8bed9)),
                     ),
                   ],
                 ),
